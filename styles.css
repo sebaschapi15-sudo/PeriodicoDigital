@@ -1,0 +1,61 @@
+:root{
+  --accent: #ffc1d3;
+  --accent-2: #ffc1d3;
+  --muted: #ffc1d3;
+  --bg: #fff0f5;
+  --card: #ffffff;
+  --shadow: 0 8px 22px rgba(12,18,30,0.07);
+  --radius: 12px;
+  --container: 1200px;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:#0f1724}
+.container{max-width:var(--container);margin:0 auto;padding:18px}
+
+/* Header */
+.site-header{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;padding:20px 0;border-bottom-left-radius:14px;border-bottom-right-radius:14px}
+.header-inner{display:flex;align-items:center;gap:16px}
+.brand{font-weight:800;font-size:20px}
+.main-nav{margin-left:auto;display:flex;gap:14px}
+.main-nav a{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:600;font-size:14px}
+
+/* Lead article */
+.lead{margin-top:18px;padding:20px;border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+.lead .kicker{color:var(--accent);font-weight:700;margin-bottom:8px}
+.lead h1{margin:0 0 8px;font-size:22px}
+.byline{color:var(--muted);font-size:13px}
+
+/* Grid layout */
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-top:18px}
+.card{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+.card h2{margin-top:0;font-size:18px}
+.card p{color:#243042;line-height:1.45;margin:8px 0}
+
+/* Aside quick summary */
+.resumen-rapido{position:sticky;top:22px}
+
+/* Games */
+.game .wordsearch{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.board{display:grid;grid-template-columns:repeat(12,28px);gap:4px}
+.cell{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:4px;background:linear-gradient(180deg,#fff,#f7fafc);box-shadow:0 1px 0 rgba(0,0,0,0.04);font-weight:700}
+.words{display:flex;flex-direction:column;gap:8px}
+.word{font-weight:700;color:var(--accent)}
+
+/* Footer */
+.site-footer{margin-top:22px;display:flex;flex-direction:column;gap:8px;padding:14px}
+
+/* Utilities */
+.kicker{font-size:12px;color:var(--accent);font-weight:700}
+.small{font-size:13px;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:1000px){
+  .grid{grid-template-columns:1fr}
+  .main-nav{display:none}
+  .board{transform:scale(0.9);transform-origin:left top}
+}
+@media (max-width:520px){
+  .board{grid-template-columns:repeat(8,30px)}
+}
